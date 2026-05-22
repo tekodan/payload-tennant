@@ -30,7 +30,7 @@ export const canMutateTenant: Access = ({ req }) => {
         req.user?.tenants
           ?.map(({ roles, tenant }) =>
             roles?.includes('tenant-admin')
-              ? tenant && (typeof tenant === 'string' ? tenant : tenant.id)
+              ? tenant && (typeof tenant === 'object' && tenant !== null ? tenant.id : String(tenant))
               : null,
           )
           .filter(Boolean) || [],
