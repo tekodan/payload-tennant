@@ -1,12 +1,14 @@
 import { Config } from 'payload'
 
+const domainSuffix = process.env.SEED_DOMAIN_SUFFIX || 'localhost'
+
 export const seed: NonNullable<Config['onInit']> = async (payload): Promise<void> => {
   const tenant1 = await payload.create({
     collection: 'tenants',
     data: {
       name: 'Tenant 1',
       slug: 'gold',
-      domain: 'gold.localhost',
+      domain: `gold.${domainSuffix}`,
     },
   })
 
@@ -15,7 +17,7 @@ export const seed: NonNullable<Config['onInit']> = async (payload): Promise<void
     data: {
       name: 'Tenant 2',
       slug: 'silver',
-      domain: 'silver.localhost',
+      domain: `silver.${domainSuffix}`,
     },
   })
 
@@ -24,7 +26,7 @@ export const seed: NonNullable<Config['onInit']> = async (payload): Promise<void
     data: {
       name: 'Tenant 3',
       slug: 'bronze',
-      domain: 'bronze.localhost',
+      domain: `bronze.${domainSuffix}`,
     },
   })
 
